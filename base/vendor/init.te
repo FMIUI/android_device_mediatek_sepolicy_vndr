@@ -171,7 +171,9 @@ allow init RT_Monitor_device:chr_file rw_file_perms;
 # Purpose : For DuraSpeed
 allow init proc_drop_caches:file w_file_perms;
 
+# Purpose: TEE
 allow init teei_client_device:chr_file rw_file_perms;
+allow init mobicore_vendor_file:dir mounton;
 
 # Date : W19.28
 # Purpose: Allow to setattr for duraspeed.rc
@@ -187,3 +189,6 @@ allow init {
 
 # Allow init to signal usb init is done
 allow init sysfs_usb_nonplat:file rw_file_perms;
+allow init sysfs_typec:dir search;
+allow init sysfs_typec:lnk_file read;
+allow init sysfs_typec:file setattr;
